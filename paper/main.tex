@@ -1,0 +1,419 @@
+\documentclass[11pt]{article}
+\pdftrailerid{}
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks,pdftitle={Log-concavity for disjoint unions of cliques}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\des}{\operatorname{des}}
+\newcommand{\coeff}[1]{[t^{#1}]}
+\newcommand{\coefsucceq}{\succeq_{\mathrm{c}}}
+\newcommand{\PP}{\mathcal P}
+
+\title{Log-concavity of the Möbius and \(h\)-polynomial\\difference for disjoint unions of cliques}
+\author{Bowen Zuo\\ {\small East China University of Science and Technology}}
+\hypersetup{pdfauthor={Bowen Zuo}}
+\date{26 November 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.2\baselineskip}
+
+\begin{abstract}
+We prove González D'León and Wachs's log-concavity conjecture for graphs whose
+connected components are complete. The difference between the signed
+weighted-bond Möbius polynomial and the graph-associahedron \(h\)-polynomial
+vanishes exactly when all components have at most two vertices. Otherwise it
+has positive coefficients throughout its degree range, and the sole
+possible equality in an interior log-concavity inequality occurs at the
+middle coefficient of a triangle together with any number of isolated
+vertices. The proof combines an insertion inequality for the complete-graph
+Möbius factors, Newton's inequalities, and a finite set of integer coefficient
+checks.
+\end{abstract}
+
+\section{Statement and reduction to products}
+
+Let \(G\) be a finite simple graph on \(n\) vertices with \(s\) connected
+components. The weighted bond poset \(\mathcal W\Pi_G\) consists of the
+weighted partitions whose blocks induce connected subgraphs of \(G\).
+A block \(B\) has a weight in \(\{0,\dots,|B|-1\}\). In the weighted
+partition order, merging two blocks adds their weights and may add one
+more. The bottom element \(\hat 0\) is the partition into singletons of
+weight zero. With \(w(\pi)\) the sum of the block weights,
+González D'León and Wachs define
+\[
+ \mu_G(t)=\sum_{\pi\in\operatorname{Max}(\mathcal W\Pi_G)}
+             \mu_{\mathcal W\Pi_G}(\hat 0,\pi)t^{w(\pi)}.
+\]
+The graph associahedron \(\PP_G\) is the Minkowski sum of the coordinate
+simplices on the nonempty connected induced vertex subsets of \(G\).
+We use the simple-polytope convention \(h_{\PP_G}(t)=\sum_j f_j(t-1)^j\),
+where \(f_j\) counts \(j\)-dimensional faces, including the entire polytope
+in its dimension. The difference in \cite[Conjecture~4.16]{GW26} is
+\[
+                  D_G(t)=(-1)^{n-s}\mu_G(t)-h_{\PP_G}(t).
+\]
+
+\begin{theorem}\label{thm:main}
+Suppose that every connected component of \(G\) is complete. Put \(d=n-s\)
+and \(c_i=\coeff{i}D_G(t)\), with coefficients outside \(0,\ldots,d\)
+set to zero. Then \(c_i^2\ge c_{i-1}c_{i+1}\) for every \(0<i<d\).
+More precisely, the following statements hold.
+\begin{enumerate}
+  \item \(D_G=0\) if and only if each component is \(K_1\) or \(K_2\).
+  \item If \(D_G\ne0\), then \(c_i>0\) for all \(0\le i\le d\).
+  \item If \(D_G\ne0\) and \(0<i<d\), equality holds if and only if
+  \(i=1\) and \(G\) consists of one triangle and any number of isolated
+  vertices.
+\end{enumerate}
+\end{theorem}
+
+Conjecture~4.16 asks for the same weak inequalities for arbitrary graphs
+\cite[Eq.~(7.5)]{GW26}. We establish those inequalities and classify
+their nonzero interior equality cases for disjoint unions of cliques.
+
+For \(m\ge1\), write
+\[
+ M_m(t)=\prod_{j=1}^{m-1}(m-j+jt),
+ \qquad A_m(t)=\sum_{\pi\in S_m}t^{\des(\pi)}.
+\]
+Here \(\des(\pi)=|\{j<m:\pi_j>\pi_{j+1}\}|\). The identities
+\((-1)^{m-1}\mu_{K_m}=M_m\) and \(h_{\PP_{K_m}}=A_m\) are
+\cite[Eqs.~(3.4) and (3.16)]{GW26}; see also
+\cite[Proposition~2.3]{GW16} for the first and
+\cite[Sections~4 and~10]{PRW} for the permutohedral interpretation
+of the second. By \cite[Proposition~2.2 and Eq.~(3.15)]{GW26}, both
+invariants multiply over connected components. Thus if their orders
+are \(m_1,\ldots,m_s\), then \(d=\sum_j(m_j-1)\) and
+\begin{equation}\label{eq:products}
+        D_G=P-Q,\qquad P=\prod_{j=1}^s M_{m_j},\qquad
+        Q=\prod_{j=1}^s A_{m_j}.
+\end{equation}
+The empty graph uses the empty products, both equal to \(1\).
+
+The first assertion is the clique-union case of the general
+characterization \(D_G=0\) if and only if \(G\) is a forest.
+The forest implication follows from the weighted-hypergraph identity
+of Avila Ramirez, Carrillo, and González D'León
+\cite[Theorem~1.6]{ACG26}, as explained in
+\cite[Remark~3.6]{GW26}; the converse is
+\cite[Proposition~3.7]{GW26}.
+Positive support likewise follows from known results. For \(m\ge3\),
+\cite[Theorem~4.14]{GW26} gives
+palindromicity, unimodality, degree \(m-1\), and a positive constant
+term for \(M_m-A_m\), so its coefficients are positive throughout.
+For \(m=1,2\), the product formulas give \(M_m=A_m\).
+Expanding \(P=\prod_j(A_{m_j}+(M_{m_j}-A_{m_j}))\) shows that the
+difference is zero when every order is at most two. If \(m_\ell\ge3\),
+the expansion of \(P-Q\) includes
+\((M_{m_\ell}-A_{m_\ell})\prod_{j\ne\ell}A_{m_j}\) among its
+coefficientwise nonnegative terms. Each \(A_m\) has positive
+coefficients throughout \(0,\ldots,m-1\): for each \(i\) the
+permutation \((i+1,i,\ldots,1,i+2,\ldots,m)\) has \(i\) descents.
+The displayed product thus has positive coefficients throughout
+\(0,\ldots,d\). We turn to the log-concavity inequalities.
+
+\section{A coefficientwise comparison of the factors}
+
+Write \(F\coefsucceq H\) if every coefficient of \(F-H\) is nonnegative.
+Coefficients at degrees outside a polynomial's range are taken to be
+zero. For \(m\ge1\), define the linear operator
+\[
+                T_m(F)=(1+mt)F+t(1-t)F'.
+\]
+In a permutation of length \(m\) with \(i\) descents, inserting the new
+largest entry in any of \(i+1\) positions preserves the descent count:
+the final position and the positions between the two entries of a
+descent. The other \(m-i\) positions add one descent. It follows that
+\begin{equation}\label{eq:eulerian-step}
+                         A_{m+1}=T_m(A_m).
+\end{equation}
+For \(F=\sum_r f_rt^r\), the coefficient of \(t^r\) in \(T_m(F)\) is
+\((r+1)f_r+(m-r+1)f_{r-1}\). Hence \(T_m\) preserves coefficientwise
+order on polynomials of degree at most \(m-1\): both multipliers are
+nonnegative at \(0\le r\le m\), and the higher coefficients vanish.
+
+\begin{lemma}\label{lem:rowcomparison}
+For every \(m\ge3\),
+\[
+                  mM_{m+1}\coefsucceq(m+1)T_m(M_m).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix \(m\). Put \(L_j=m-j+jt\), \(U_j=\prod_{r=1}^jL_r\),
+\(V_j=\prod_{r=1}^j(L_r+1)\), and
+\[
+                 E_j=m(1+mt)V_j-(m+1)T_m(U_j).
+\]
+All coefficients of \(U_j\) and \(V_j-U_j\) are nonnegative for
+\(j\le m-1\), by expanding the products. With \(u=m-3\), the
+coefficients of \(E_2\) in ascending order are
+\[
+ u^2+7u+10,\qquad u^3+7u^2+14u+14,\qquad
+ 3u^2+17u+14,\qquad 2u+10.
+\]
+These are nonnegative for \(u\ge0\). Using the product rule and
+\(L_j'=j\) gives, for \(3\le j\le m-1\),
+\begin{align*}
+ E_j={}&L_jE_{j-1}+m(1+mt)(V_{j-1}-U_{j-1})\\
+       &+\bigl(m+(m^2-(m+1)j)t+(m+1)jt^2\bigr)U_{j-1}.
+\end{align*}
+The middle coefficient in the last factor satisfies
+\(m^2-(m+1)j\ge m^2-(m+1)(m-1)=1\). Induction gives \(E_{m-1}\coefsucceq0\).
+Since \(U_{m-1}=M_m\) and \((1+mt)V_{m-1}=M_{m+1}\), this is the
+desired comparison.
+\end{proof}
+
+\begin{lemma}\label{lem:smallratios}
+For \(m\ge3\), \(0\preceq_{\mathrm{c}} A_m
+\preceq_{\mathrm{c}}\rho_mM_m\), where
+\[
+             \rho_3=\frac45,\quad
+             \rho_4=\frac37,\quad
+             \rho_5=\frac14,\quad
+             \rho_m=\frac1m\quad(m\ge6).
+\]
+\end{lemma}
+
+\begin{proof}
+The four comparisons through \(m=6\) follow from the residual
+coefficients in Table~\ref{tab:rows}. Every entry follows by multiplying
+the factors of \(M_m\) and applying \eqref{eq:eulerian-step} starting from
+\(A_1=1\). Both polynomials are palindromic. In \(M_m\) the replacement
+\(j\mapsto m-j\) reverses the factors' coefficients, and in \(A_m\) the
+value complement \(\pi_j\mapsto m+1-\pi_j\) replaces \(i\) descents by
+\(m-1-i\). A row in the table lists the first half in ascending order,
+including the center if there is a single central coefficient.
+If \(M_m\coefsucceq m A_m\) with \(m\ge6\), then
+\[
+        mM_{m+1}\coefsucceq (m+1)T_m(M_m)
+        \coefsucceq m(m+1)T_m(A_m)=m(m+1)A_{m+1}.
+\]
+Division by the positive scalar \(m\) completes the induction.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{cl}
+\hline
+Residual & Coefficients through the middle \\
+\hline
+\(4M_3-5A_3\) & \(3,0\) \\
+\(3M_4-7A_4\) & \(11,1\) \\
+\(M_5-4A_5\)  & \(20,50,5\) \\
+\(M_6-6A_6\)  & \(114,702,912\) \\
+\hline
+\end{tabular}
+\caption{Residuals for the single-factor comparisons.}
+\label{tab:rows}
+\end{table}
+
+\section{Newton's inequalities and the initial products}
+
+\begin{lemma}\label{lem:newton}
+Let \(P\) be a product of \(d\ge2\) real linear polynomials, each with a
+positive constant and linear coefficient. If \(0\preceq_{\mathrm{c}} Q
+\preceq_{\mathrm{c}}\rho P\) and \((d+2)\rho<2\), then \(P-Q\) has
+positive coefficients in degrees \(0,\ldots,d\) and satisfies every
+interior log-concavity inequality strictly.
+\end{lemma}
+
+\begin{proof}
+Write \(p_i=\coeff{i}P\), \(q_i=\coeff{i}Q\), and \(c_i=p_i-q_i\).
+All \(p_i\) are positive for \(0\le i\le d\); the ratio bound gives
+\((1-\rho)p_i\le c_i\le p_i\) and \(1-\rho>d/(d+2)>0\).
+Newton's inequalities for the real-rooted \(P\), in the normalization
+by binomial coefficients, give
+\[
+ \frac{p_i^2}{p_{i-1}p_{i+1}}
+ \ge\frac{(i+1)(d-i+1)}{i(d-i)}
+ =1+\frac{d+1}{i(d-i)}
+ \ge\left(\frac{d+2}{d}\right)^2
+ \qquad(0<i<d).
+\]
+The last inequality uses \(i(d-i)\le d^2/4\). Consequently
+\(c_i^2\ge(1-\rho)^2p_i^2>p_{i-1}p_{i+1}\ge c_{i-1}c_{i+1}\).
+\end{proof}
+
+Consider a list of clique orders at least three and the associated
+products \(P,Q\) in \eqref{eq:products}. A ratio \(\rho\ge0\) with
+\(Q\preceq_{\mathrm{c}}\rho P\) and \((d+2)\rho<2\) remains sufficient
+after adjoining a clique \(K_m\) whenever
+\begin{equation}\label{eq:keep}
+                         \rho_m(d+m+1)\le d+2.
+\end{equation}
+Indeed, convolution of nonnegative coefficient sequences gives
+\(QA_m\preceq_{\mathrm{c}}\rho\rho_m PM_m\). The new degree is
+\(d+m-1\), so \eqref{eq:keep} preserves the strict threshold.
+If \(d\ge6\), then \eqref{eq:keep} holds for every \(m\ge3\).
+For \(m=3,4,5\) it reduces to \(4(d+4)\le5(d+2)\),
+\(3(d+5)\le7(d+2)\), and \(d+6\le4(d+2)\), respectively.
+For \(m\ge6\) the difference \(m(d+2)-(d+m+1)\) is
+\((m-1)(d+1)\ge0\). Since the degree never decreases, any list
+containing one of the sublists in Table~\ref{tab:seeds} satisfies
+Lemma~\ref{lem:newton}.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lccc}
+\hline
+Initial components & Degree \(d\) & Ratio \(\rho\) & \((d+2)\rho\) \\
+\hline
+\(K_m,\ m\ge7\) & \(m-1\) & \(1/m\) & \((m+1)/m\) \\
+\(K_m\sqcup K_j,\ m\in\{5,6\},\ j\ge3\)
+  & \(m+j-2\) & \(\rho_j/4\) & \(\le9/5\) \\
+\(2K_4\) & \(6\) & \(9/49\) & \(72/49\) \\
+\(K_4\sqcup2K_3\) & \(7\) & \(1/5\) & \(9/5\) \\
+\(5K_3\) & \(10\) & \(4/25\) & \(48/25\) \\
+\hline
+\end{tabular}
+\caption{Initial products of degree at least six. Here \(rK_m\) denotes
+a disjoint union of \(r\) copies of \(K_m\).}
+\label{tab:seeds}
+\end{table}
+
+The first three rows of Table~\ref{tab:seeds} follow from
+Lemma~\ref{lem:smallratios} and convolution. In the second row, the
+single-factor ratio for \(m=5,6\) is at most \(1/4\). With
+\(j=3,4,5\), the corresponding upper bounds on \((m+j)\rho_j/4\)
+are \(9/5,15/14,11/16\). For \(j\ge6\) the upper bound is
+\((6+j)/(4j)\le1/2\).
+
+The last two rows use stronger bounds on the initial product itself.
+The first half of the coefficients of \(M_4M_3^2-5A_4A_3^2\) is
+\((19,129,237,47)\); for \(4M_3^5-25A_3^5\) it is
+\((103,1100,4515,8400,6030,1500)\). The latter includes the central
+coefficient. These numbers follow by convolution from
+\[
+\begin{array}{ll}
+M_3=2+5t+2t^2, & A_3=1+4t+t^2,\\
+M_4=6+26t+26t^2+6t^3, & A_4=1+11t+11t^2+t^3.
+\end{array}
+\]
+Reflection gives the remaining coefficients in each case.
+
+\section{The remaining cases and equality}
+
+A list containing an order at least seven, or an order five or six
+together with another order at least three, has an initial product
+in Table~\ref{tab:seeds}. Among lists using only orders three and four,
+two fours, one four with two threes, or five threes also supply such a
+product. The nonempty lists left over are exactly the eight rows of
+Table~\ref{tab:short}.
+
+For these rows let \(c_i=\coeff{i}(P-Q)\) and write
+\(\Delta_i(c)=c_i^2-c_{i-1}c_{i+1}\). The coefficients and
+\(\Delta_i(c)\) are palindromic about \(d/2\). The table gives the
+coefficients starting at \(c_0\) and the margins starting at
+\(\Delta_1\), in both cases stopping at index \(\lfloor d/2\rfloor\).
+They follow directly from polynomial multiplication and
+\eqref{eq:eulerian-step}. For example \(M_3^2-A_3^2\) has
+coefficients \((3,12,15,12,3)\), giving margins \(99,81,99\).
+The finite coefficient checks can also be reproduced with the
+accompanying integer-arithmetic script, which obtains \(A_m\) for
+\(m\le6\) directly from permutations.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lll}
+\hline
+Components & Coefficients \(c_i\) through the middle &
+             Margins \(\Delta_i(c)\) through the middle \\
+\hline
+\(K_3\)             & \(1,1\)                 & \(0\) \\
+\(2K_3\)            & \(3,12,15\)             & \(99,81\) \\
+\(3K_3\)            & \(7,48,123,157\)        & \(1443,7593,9520\) \\
+\(4K_3\)            & \(15,144,564,1176,1467\)& \(12276,148752,555588,769113\) \\
+\(K_4\)             & \(5,15\)                & \(150\) \\
+\(K_4\sqcup K_3\)   & \(11,67,138\)           & \(2971,9798\) \\
+\(K_5\)             & \(23,128,203\)          & \(11715,24825\) \\
+\(K_6\)             & \(119,987,2422\)        & \(685951,3475570\) \\
+\hline
+\end{tabular}
+\caption{The nonempty lists of orders at least three that do not
+contain an initial product from Table~\ref{tab:seeds}.}
+\label{tab:short}
+\end{table}
+
+It remains to put back the components of orders one and two.
+We have \(M_1=A_1=1\) and \(M_2=A_2=1+t\). Thus isolated vertices
+have no effect, and each \(K_2\) multiplies the difference by \(1+t\).
+If no component has order at least three, the two products agree.
+
+To see what the factor \(1+t\) does in the other cases, let
+\(a_0,\ldots,a_d>0\) be the coefficients before multiplying.
+Extend the sequence by zero outside \(0,\ldots,d\). The new
+coefficients \(b_i=a_i+a_{i-1}\) are positive in degrees
+\(0,\ldots,d+1\). Expansion gives
+\[
+ \Delta_i(b)=\Delta_i(a)+\Delta_{i-1}(a)
+            +a_i a_{i-1}-a_{i-2}a_{i+1}
+                \qquad (1\le i\le d).
+\]
+The last difference is nonnegative for a log-concave \(a\).
+At \(i=1\) or \(i=d\) the outer product vanishes. Otherwise the
+adjacent ratios are nonincreasing, so
+\(a_{i-1}/a_{i-2}\ge a_{i+1}/a_i\). Also
+\(\Delta_0(a)=a_0^2\) and \(\Delta_d(a)=a_d^2\).
+If \(a\) is strictly log-concave at every interior index, then
+\(\Delta_i(a)>0\) throughout \(1\le i\le d\), so strictness is
+preserved. For the sole nonzero exception \(a=(1,1,1)\), the first
+factor \(1+t\) gives \((1,2,2,1)\), with both interior margins equal
+to \(2\). All later factors preserve strictness.
+
+Every nonempty list of orders at least three therefore has positive
+coefficients through its degree, and equality survives precisely for
+a single triangle with only isolated vertices added. This proves
+Theorem~\ref{thm:main}. In the nonzero case the inequality at the top
+degree is also strict under zero padding, and both sides vanish at
+every higher index.
+
+\paragraph{Formal verification.}
+The product theorem and equality classification are checked in Lean~4
+in \texttt{Cluster.ProductTheorem} and \texttt{Cluster.Equalities}.
+The declarations \texttt{originalGraphTarget}, \texttt{logConcave},
+and \texttt{equalityCases} in \texttt{Cluster.GraphTheorem}
+establish the graph-level statements from the weighted-bond
+incidence Möbius function and the dimensions of the nonempty faces
+of the Minkowski sum. The proof above uses the product
+identities of \cite{GW26} \eqref{eq:products}.
+
+\paragraph{Acknowledgments.}
+ChatGPT was used to develop and check parts of the proof and to assist
+with its Lean formalization. The author takes responsibility for the manuscript.
+
+\begin{thebibliography}{9}
+
+\bibitem{ACG26}
+N.~Avila Ramirez, S.~A. Carrillo, and R.~S. González D'León,
+\emph{A Möbius function computing \(h\)-polynomials of nestohedra},
+\href{https://arxiv.org/abs/2609.15784v1}{arXiv:2609.15784v1}, 2026.
+
+\bibitem{GW26}
+R.~S. González D'León and M.~L. Wachs,
+\emph{Weighted bond posets and a new chromatic symmetric function},
+\href{https://arxiv.org/abs/2608.08692v2}{arXiv:2608.08692v2}, 2026.
+
+\bibitem{GW16}
+R.~S. González D'León and M.~L. Wachs,
+\emph{On the (co)homology of the poset of weighted partitions},
+Trans. Amer. Math. Soc. \textbf{368} (2016), no.~10, 6779--6818.
+\href{https://doi.org/10.1090/tran/6483}{doi:10.1090/tran/6483}.
+
+\bibitem{PRW}
+A.~Postnikov, V.~Reiner, and L.~Williams,
+\emph{Faces of generalized permutohedra},
+Doc. Math. \textbf{13} (2008), 207--273.
+\href{https://doi.org/10.4171/DM/248}{doi:10.4171/DM/248}.
+
+\end{thebibliography}
+
+\end{document}

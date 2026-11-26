@@ -1,0 +1,13 @@
+26 November 2026. Clean local project, Lean 4.33.1 and exact locked Mathlib dependencies.
+PASS: 39 project modules replayed; 11 declarations audited.
+ClusterGraphAudit.Geometry.complete_graph_lc : propext, Classical.choice, Quot.sound
+ClusterGraphAudit.Geometry.geometricH_eulerian : propext, Classical.choice, Quot.sound
+ClusterGraphAudit.Geometry.clique_face_dimension : propext, Classical.choice, Quot.sound
+ClusterGraphAudit.GraphTubingTheorem.logConcave : propext, Classical.choice, Quot.sound
+ClusterGraphAudit.GraphTubingTheorem.equalityCases : propext, Classical.choice, Quot.sound
+ClusterGraphAudit.WeightedBond.WeightFibers.completeMu_eq_signedMobiusRow : propext, Classical.choice, Quot.sound
+ClusterGraphAudit.Equalities.interior_lc_eq_iff : propext, Classical.choice, Quot.sound
+ClusterGraphAudit.GraphTheorem.geometric_product : propext, Classical.choice, Quot.sound
+ClusterGraphAudit.GraphTheorem.originalGraphTarget : propext, Classical.choice, Quot.sound
+ClusterGraphAudit.GraphTheorem.logConcave : propext, Classical.choice, Quot.sound
+ClusterGraphAudit.GraphTheorem.equalityCases : propext, Classical.choice, Quot.sound
